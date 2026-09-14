@@ -22,6 +22,14 @@ const portfolioData = {
         {
           "title": "5화",
           "youtube_id": "4Bfp2ipWxUA"
+        },
+        {
+          "title": "6화 - 엇갈림 통신",
+          "youtube_id": "0bziP2lHN54"
+        },
+        {
+          "title": "7화 - 불타",
+          "youtube_id": "S5feW6yLUok"
         }
       ]
     },
@@ -56,7 +64,7 @@ const portfolioData = {
   ],
   "short_film": [
     {
-      "title": "트라이앵글 단편 1화 -해린의 에간 망상",
+      "title": "트라이앵글 단편 1화 -해린의 에겐망상",
       "youtube_id": "80c7vNftQZw"
     },
     {
