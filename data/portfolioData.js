@@ -30,7 +30,16 @@ const portfolioData = {
         {
           "title": "7화 - 불타",
           "youtube_id": "S5feW6yLUok"
+        },        
+        {
+          "title": "8화 - 마음의 한가운데",
+          "youtube_id": "5_LFAR_wj0c"
+        }.
+        {
+          "title": "9화 - 옆의 하나",
+          "youtube_id": "4oPfP8Z2n1Q"
         }
+        
       ]
     },
     {
