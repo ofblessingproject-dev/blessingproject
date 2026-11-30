@@ -30,16 +30,15 @@ const portfolioData = {
         {
           "title": "7화 - 불타",
           "youtube_id": "S5feW6yLUok"
-        },        
+        },
         {
           "title": "8화 - 마음의 한가운데",
           "youtube_id": "5_LFAR_wj0c"
-        }.
+        },
         {
-          "title": "9화 - 옆의 하나",
+          "title": "9화 - 옆에 하나.",
           "youtube_id": "4oPfP8Z2n1Q"
         }
-        
       ]
     },
     {
@@ -69,6 +68,32 @@ const portfolioData = {
       "description": "화려한 조명이 꺼진, 무대 뒤 꾸밈없는 하루 속에서, 가끔은 시원찮아 보여도 멈추지 않고 부딪히는 가장 보통의 생존 기록.",
       "channel_link": "https://www.youtube.com/@%EC%9D%B8%EA%B0%84%EA%B6%8C%EC%98%88%EB%B9%88",
       "items": []
+    }
+  ],
+  /*
+   * 촬영 탭에 추가로 보여줄 시리즈입니다.
+   * placement: "before_other" → '기타 단편 영화 및 MV' 위 / "after_other" → 그 아래
+   */
+  "filming_series": [
+    {
+      "series_title": "밤리단길 협업 웹드라마 '압니다'",
+      "placement": "before_other",
+      "items": [
+        {
+          "title": "1화 - 세 줄",
+          "youtube_id": "pV-u1XlB0RU"
+        }
+      ]
+    },
+    {
+      "series_title": "밤리단길 협업 스케치 코미디",
+      "placement": "after_other",
+      "items": [
+        {
+          "title": "여자친구랑 쇼핑하면 생기는 일",
+          "youtube_id": "KSpBmv6uITY"
+        }
+      ]
     }
   ],
   "short_film": [
