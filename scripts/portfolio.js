@@ -129,6 +129,24 @@ document.addEventListener('DOMContentLoaded', async () => {
                 html += `</div>`;
             }
 
+            // 추가 시리즈 (data.filming_series)
+            const filmingSeries = Array.isArray(data.filming_series) ? data.filming_series : [];
+            const renderFilmingSeries = (series) => {
+                if (!series.items || series.items.length === 0) return '';
+                let s = `<h4 class="ip-series-title" style="margin-top: 4rem;">${series.series_title}</h4>`;
+                s += `<div class="video-grid">`;
+                series.items.forEach(item => {
+                    s += `
+                    <div class="video-item">
+                        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/${item.youtube_id}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                        <h4>${item.title}</h4>
+                    </div>`;
+                });
+                s += `</div>`;
+                return s;
+            };
+            filmingSeries.filter(s => s.placement !== 'after_other').forEach(s => { html += renderFilmingSeries(s); });
+
             // 남은 독립 단편들 출력
             if (shortFilmOther.length > 0) {
                 html += `<h4 class="ip-series-title" style="margin-top: 4rem;">기타 단편 영화 및 MV</h4>`;
@@ -142,6 +160,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
                 html += `</div>`;
             }
+
+            // '기타' 아래에 붙는 시리즈
+            filmingSeries.filter(s => s.placement === 'after_other').forEach(s => { html += renderFilmingSeries(s); });
 
             filmingContainer.innerHTML = html;
         }
