@@ -122,6 +122,10 @@ h1, h2, h3, p { margin: 0; }
 .film-group__head h3 { font-size: 28px; font-weight: 800; line-height: 1.35; }
 .film-group__more { font-size: 15px; font-weight: 600; color: var(--blue-600); background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--font); }
 .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+.film-group__meta { color: var(--ink-subtle); font-size: 15px; }
+.video-grid--small { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.video-grid--small .video__title { font-size: 14px; }
+.video-grid--small .video__play { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
 .film-compact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 88px; }
 .film-compact__col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .film-compact__head { border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
@@ -149,8 +153,13 @@ h1, h2, h3, p { margin: 0; }
 
 /* ── Photo ── */
 .photo-links { display: flex; gap: 24px; font-size: 15px; font-weight: 700; color: var(--blue-600); }
-.photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 48px; }
-.photo-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-sm); background: var(--line); }
+.photo-grid { margin-top: 48px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.photo-track { display: flex; width: max-content; animation: bpMarquee var(--photo-dur, 30s) linear infinite; }
+.photo-grid:hover .photo-track { animation-play-state: paused; }
+.photo-set { display: flex; gap: 16px; padding-right: 16px; }
+.photo-set img { width: 220px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-sm); background: var(--line); flex: none; }
+@keyframes bpMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .photo-grid { overflow-x: auto; } .photo-track { animation: none; } .photo-set[aria-hidden] { display: none; } }
 
 /* ── VTuber + Awards ── */
 .split { display: flex; flex-wrap: wrap; gap: 64px; }
@@ -193,6 +202,7 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 1024px) {
   .channel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .video-grid, .film-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .video-grid--small { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 }
 @media (max-width: 768px) {
   :root { --space-section: 80px; --space-section-lg: 104px; }
@@ -211,9 +221,10 @@ h1, h2, h3, p { margin: 0; }
   .split h2 { font-size: 36px; }
   .film-group__head h3 { font-size: 22px; }
   .video-grid, .film-compact { grid-template-columns: 1fr; gap: 28px; }
+  .video-grid--small { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .film-compact { margin-top: 64px; }
   .channel-grid { grid-template-columns: 1fr; }
-  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-set img { width: 160px; }
   .vtuber { flex-direction: column; align-items: flex-start; }
   .about h2 { font-size: 40px; flex-basis: 100%; }
   .about__body { flex-direction: column; }
