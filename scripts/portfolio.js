@@ -37,43 +37,34 @@
     if (otherShorts.length) groups.push({ title: '단편 영화 · MV', meta: '', items: otherShorts });
 
     let html = '';
-    if (triangle && triangle.items && triangle.items.length) {
-      const eps = triangle.items.map((v, i) => ({ ...v, no: 'EP.' + String(i + 1).padStart(2, '0') })).reverse();
-      const shown = 6;
-      html += `
+    // 모든 묶음: 작은 카드 4개 한 줄, 넘치면 "전체 보기"
+    const SHOWN = 4;
+    const block = (title, meta, items, label) => {
+      const id = 'g' + Math.random().toString(36).slice(2, 8);
+      return `
         <div class="film-group">
           <div class="film-group__head">
-            <h3>웹드라마 「트라이앵글」</h3>
-            ${eps.length > shown ? `<button class="film-group__more" type="button" data-more>전체 ${eps.length}화 보기 →</button>` : ''}
+            <h3>${esc(title)}</h3>
+            ${items.length > SHOWN ? `<button class="film-group__more" type="button" data-more="${id}">전체 ${items.length}${label} 보기 →</button>` : (meta ? `<span class="film-group__meta">${esc(meta)}</span>` : '')}
           </div>
-          <div class="video-grid">
-            ${eps.map((v, i) => `<div ${i >= shown ? 'hidden data-extra' : ''}>${videoCard(v, v.no)}</div>`).join('')}
+          <div class="video-grid video-grid--small" data-group="${id}">
+            ${items.map((v, i) => `<div ${i >= SHOWN ? 'hidden data-extra' : ''}>${videoCard(v, v.no)}</div>`).join('')}
           </div>
         </div>`;
-    }
+    };
 
-    groups.filter((g) => g.items.length).forEach((g) => {
-      html += `
-        <div class="film-group">
-          <div class="film-group__head"><h3>${esc(g.title)}</h3>${g.meta ? `<span class="film-group__meta">${esc(g.meta)}</span>` : ''}</div>
-          <div class="video-grid">${g.items.map((v) => videoCard(v)).join('')}</div>
-        </div>`;
-    });
-
-    if (shorts.length) {
-      html += `
-        <div class="film-group film-group--small">
-          <div class="film-group__head"><h3>트라이앵글 단편</h3><span class="film-group__meta">외전 ${shorts.length}편</span></div>
-          <div class="video-grid video-grid--small">${shorts.slice().reverse().map((v) => videoCard(v)).join('')}</div>
-        </div>`;
+    if (triangle && triangle.items && triangle.items.length) {
+      const eps = triangle.items.map((v, i) => ({ ...v, no: 'EP.' + String(i + 1).padStart(2, '0') })).reverse();
+      html += block('웹드라마 「트라이앵글」', '', eps, '화');
     }
+    groups.filter((g) => g.items.length).forEach((g) => { html += block(g.title, g.meta, g.items, '편'); });
+    if (shorts.length) html += block('트라이앵글 단편', `외전 ${shorts.length}편`, shorts.slice().reverse(), '편');
     box.innerHTML = html;
 
-    const more = box.querySelector('[data-more]');
-    if (more) more.addEventListener('click', () => {
-      box.querySelectorAll('[data-extra]').forEach((el) => { el.hidden = false; });
+    box.querySelectorAll('[data-more]').forEach((more) => more.addEventListener('click', () => {
+      box.querySelectorAll(`[data-group="${more.dataset.more}"] [data-extra]`).forEach((el) => { el.hidden = false; });
       more.remove();
-    });
+    }));
   }
 
   // ── 02 Original IP
