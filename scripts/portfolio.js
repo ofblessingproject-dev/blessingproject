@@ -31,12 +31,10 @@
     const otherShorts = (data.short_film || []).filter((v) => !(v.title || '').includes('트라이앵글'));
     const extra = Array.isArray(data.filming_series) ? data.filming_series : [];
 
-    // 큰 묶음: 3개 이상 / 작은 묶음: 2개 이하 (한 줄에 나란히)
+    // 순서: 트라이앵글 → 협업 시리즈(각각 한 줄) → 단편 영화·MV → 트라이앵글 단편(작은 카드 한 줄)
     const groups = [];
-    if (shorts.length) groups.push({ title: '트라이앵글 단편', meta: `외전 ${shorts.length}편`, items: shorts.slice().reverse() });
-    extra.filter((s) => s.placement !== 'after_other').forEach((s) => groups.push({ title: s.series_title, meta: '', items: (s.items || []).slice().reverse() }));
+    extra.forEach((s) => groups.push({ title: s.series_title, meta: '', items: (s.items || []).slice().reverse() }));
     if (otherShorts.length) groups.push({ title: '단편 영화 · MV', meta: '', items: otherShorts });
-    extra.filter((s) => s.placement === 'after_other').forEach((s) => groups.push({ title: s.series_title, meta: '', items: (s.items || []).slice().reverse() }));
 
     let html = '';
     if (triangle && triangle.items && triangle.items.length) {
@@ -54,21 +52,20 @@
         </div>`;
     }
 
-    const big = groups.filter((g) => g.items.length >= 3);
-    const small = groups.filter((g) => g.items.length > 0 && g.items.length < 3);
-    big.forEach((g) => {
+    groups.filter((g) => g.items.length).forEach((g) => {
       html += `
         <div class="film-group">
-          <div class="film-group__head"><h3>${esc(g.title)}</h3>${g.meta ? `<span style="color:var(--ink-subtle);font-size:15px">${esc(g.meta)}</span>` : ''}</div>
+          <div class="film-group__head"><h3>${esc(g.title)}</h3>${g.meta ? `<span class="film-group__meta">${esc(g.meta)}</span>` : ''}</div>
           <div class="video-grid">${g.items.map((v) => videoCard(v)).join('')}</div>
         </div>`;
     });
-    if (small.length) {
-      html += `<div class="film-compact">${small.map((g) => `
-        <div class="film-compact__col">
-          <div class="film-compact__head"><h3>${esc(g.title)}</h3>${g.meta ? `<span>${esc(g.meta)}</span>` : ''}</div>
-          ${g.items.map((v) => videoCard(v)).join('')}
-        </div>`).join('')}</div>`;
+
+    if (shorts.length) {
+      html += `
+        <div class="film-group film-group--small">
+          <div class="film-group__head"><h3>트라이앵글 단편</h3><span class="film-group__meta">외전 ${shorts.length}편</span></div>
+          <div class="video-grid video-grid--small">${shorts.slice().reverse().map((v) => videoCard(v)).join('')}</div>
+        </div>`;
     }
     box.innerHTML = html;
 
@@ -98,7 +95,9 @@
     const box = document.getElementById('render-photo');
     if (!box) return;
     const photos = (data.sizzle || []).filter((p) => p.image);
-    box.innerHTML = photos.map((p, i) => `<img src="${esc(p.image)}" alt="${esc(p.title || '사진 작업 ' + (i + 1))}" loading="lazy" />`).join('');
+    const imgs = (hidden) => photos.map((p, i) => `<img src="${esc(p.image)}" alt="${hidden ? '' : esc(p.title || '사진 작업 ' + (i + 1))}" loading="lazy" />`).join('');
+    // 가로 자동 스크롤: 같은 줄을 두 번 이어 붙여 끊김 없이 흐르게
+    box.innerHTML = `<div class="photo-track" style="--photo-dur:${Math.max(20, photos.length * 6)}s"><div class="photo-set">${imgs(false)}</div><div class="photo-set" aria-hidden="true">${imgs(true)}</div></div>`;
   }
 
   // ── 04 VTuber + Awards
