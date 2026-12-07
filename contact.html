@@ -5,75 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact | Blessing Project</title>
   <meta name="description" content="블레싱 프로젝트 연락처 - 영상 제작 및 협업 문의" />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  <link rel="stylesheet" href="styles/main.css?v=5" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles/main.css?v=20261207" />
 </head>
 <body>
 
-  <!-- NAV -->
-  <header id="navbar">
-    <div class="header-container">
-      <div class="logo"><a href="index.html">BLESSING PROJECT</a></div>
-      <nav class="nav-links">
-        <a href="index.html" class="nav-link">Main</a>
-        <div class="dropdown">
-          <button class="dropbtn nav-link">Portfolio <i class="ph ph-caret-down"></i></button>
-          <div class="dropdown-content">
-            <a href="portfolio.html#portfolio-filming">촬영 (Filming)</a>
-            <a href="portfolio.html#portfolio-awards">수상이력 (Awards)</a>
-            <a href="portfolio.html#portfolio-photo">Photo</a>
-            <a href="portfolio.html#portfolio-ip">Original IP</a>
-            <a href="portfolio.html#portfolio-vtuber">VTuber</a>
-          </div>
-        </div>
-        <a href="contact.html" class="nav-link active">Contact</a>
+  <header class="site-nav" id="nav">
+    <div class="site-nav__inner">
+      <a class="site-nav__logo" href="index.html" aria-label="블레싱 프로젝트 홈"><img src="images/brand/logo.png" alt="Blessing project" width="95" height="44" /></a>
+      <button class="site-nav__toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <nav class="site-nav__links" id="nav-links" aria-label="주 메뉴">
+        <a href="index.html#filming">FILMING</a>
+        <a href="index.html#ip">ORIGINAL IP</a>
+        <a href="index.html#photo">PHOTO</a>
+        <a href="index.html#vtuber">VTUBER</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="contact.html" class="site-nav__cta" aria-current="page">문의하기</a>
       </nav>
-      <div class="mobile-menu-btn"><i class="ph ph-list"></i></div>
-    </div>
-    <div class="mobile-nav" id="mobileNav">
-      <a href="index.html" class="mobile-link">Main</a>
-      <div class="mobile-dropdown-title">Portfolio</div>
-      <a href="portfolio.html#portfolio-filming" class="mobile-sublink">- 촬영</a>
-      <a href="portfolio.html#portfolio-awards" class="mobile-sublink">- 수상이력</a>
-      <a href="portfolio.html#portfolio-photo" class="mobile-sublink">- Photo</a>
-      <a href="portfolio.html#portfolio-ip" class="mobile-sublink">- Original IP</a>
-      <a href="portfolio.html#portfolio-vtuber" class="mobile-sublink">- VTuber</a>
-      <a href="contact.html" class="mobile-link">Contact</a>
     </div>
   </header>
 
   <main>
-    <section class="contact-page fade-up-section">
+    <section class="contact page-contact">
       <div class="container">
-        <div class="contact-wrapper">
-          <h2 class="section-title">Contact Us</h2>
-          <p>그 질문의 시간을 함께하기 위해, 블레싱 프로젝트가 곁에 있겠습니다.<br />협업 및 제작 문의는 언제든 환영합니다.</p>
-          <div class="contact-item">
-            <span>Email</span>
-            <a href="mailto:of.blessingproject@gmail.com">of.blessingproject@gmail.com</a>
-          </div>
-        </div>
+        <p class="eyebrow"><img src="images/brand/star-white.png" alt="" />GET IN TOUCH</p>
+        <h2><em>함께</em> 증명하고 싶은 이야기</h2>
+        <p>그 질문의 시간을 함께하기 위해, 블레싱 프로젝트가 곁에 있겠습니다.<br />협업 및 제작 문의는 언제든 환영합니다.</p>
+        <a class="btn btn--light" href="mailto:of.blessingproject@gmail.com">of.blessingproject@gmail.com</a>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-logo">BLESSING PROJECT</div>
-      <div class="footer-divider"></div>
-      <div class="footer-info">
-        <div class="info-item"><span>상호명:</span> 블레싱 프로젝트</div>
-        <div class="info-item"><span>대표:</span> 주 영</div>
-        <div class="info-item"><span>사업자번호:</span> 416-19-96076</div>
-        <div class="info-item"><span>이메일:</span> <a href="mailto:of.blessingproject@gmail.com">of.blessingproject@gmail.com</a></div>
-      </div>
-      <div class="footer-copyright">&copy; <span id="year"></span> Blessing Project. All rights reserved.</div>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <img src="images/brand/logo-white.png" alt="Blessing project" width="95" height="44" />
+      <div>상호명 블레싱 프로젝트 · 대표 주영 · 사업자번호 416-19-96076<br />&copy; <span id="year"></span> Blessing Project. All rights reserved.</div>
     </div>
   </footer>
 
-  <script src="scripts/main.js?v=5"></script>
-
+  <script src="scripts/main.js?v=20261207"></script>
 </body>
 </html>

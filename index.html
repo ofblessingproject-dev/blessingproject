@@ -4,185 +4,167 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blessing Project | 블레싱 프로젝트</title>
-  <meta name="description" content="블레싱 프로젝트는 청춘이란 나를 증명하는 과정이라는 믿음으로 활동하는 크리에이터 그룹입니다." />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-  <link rel="stylesheet" href="styles/main.css?v=7" />
+  <meta name="description" content="청춘이란, 나를 증명하는 과정입니다. 크리에이터 그룹 블레싱 프로젝트는 있는 그대로의 지금을 기록합니다." />
+  <meta property="og:title" content="Blessing Project | 블레싱 프로젝트" />
+  <meta property="og:description" content="당신의 청춘을 증명합니다. 크리에이터 그룹 블레싱 프로젝트." />
+  <meta property="og:image" content="images/brand/logo.png" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preload" as="image" href="images/brand/logo-no-line.png" />
+  <link rel="stylesheet" href="styles/main.css?v=20261207" />
+  <script>
+    // 인트로: 섹션 링크(#...)로 바로 들어오거나 '동작 줄이기' 설정이면 건너뛴다
+    (function () {
+      var skip = location.hash || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      document.documentElement.classList.add(skip ? 'no-intro' : 'intro');
+    })();
+  </script>
 </head>
 <body>
 
-  <!-- NAV -->
-  <header id="navbar">
-    <div class="header-container">
-      <div class="logo"><a href="index.html">BLESSING PROJECT</a></div>
-      <nav class="nav-links">
-        <a href="index.html" class="nav-link active">Main</a>
-        <div class="dropdown">
-          <button class="dropbtn nav-link">Portfolio <i class="ph ph-caret-down"></i></button>
-          <div class="dropdown-content">
-            <a href="portfolio.html#portfolio-filming">촬영 (Filming)</a>
-            <a href="portfolio.html#portfolio-awards">수상이력 (Awards)</a>
-            <a href="portfolio.html#portfolio-photo">Photo</a>
-            <a href="portfolio.html#portfolio-ip">Original IP</a>
-            <a href="portfolio.html#portfolio-vtuber">VTuber</a>
-          </div>
-        </div>
-        <a href="contact.html" class="nav-link">Contact</a>
+  <header class="site-nav" id="nav">
+    <div class="site-nav__inner">
+      <a class="site-nav__logo" href="#top" aria-label="블레싱 프로젝트 홈"><img src="images/brand/logo.png" alt="Blessing project" width="95" height="44" /></a>
+      <button class="site-nav__toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <nav class="site-nav__links" id="nav-links" aria-label="주 메뉴">
+        <a href="#filming">FILMING</a>
+        <a href="#ip">ORIGINAL IP</a>
+        <a href="#photo">PHOTO</a>
+        <a href="#vtuber">VTUBER</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact" class="site-nav__cta">문의하기</a>
       </nav>
-      <div class="mobile-menu-btn"><i class="ph ph-list"></i></div>
-    </div>
-    <div class="mobile-nav" id="mobileNav">
-      <a href="index.html" class="mobile-link">Main</a>
-      <div class="mobile-dropdown-title">Portfolio</div>
-      <a href="portfolio.html#portfolio-filming" class="mobile-sublink">- 촬영</a>
-      <a href="portfolio.html#portfolio-awards" class="mobile-sublink">- 수상이력</a>
-      <a href="portfolio.html#portfolio-photo" class="mobile-sublink">- Photo</a>
-      <a href="portfolio.html#portfolio-ip" class="mobile-sublink">- Original IP</a>
-      <a href="portfolio.html#portfolio-vtuber" class="mobile-sublink">- VTuber</a>
-      <a href="contact.html" class="mobile-link">Contact</a>
     </div>
   </header>
 
   <main>
 
-    <!-- FULLPAGE CAROUSEL -->
-    <div class="fp-carousel">
-      <div class="fp-track" id="fp-track">
-
-        <!-- Slide 0: HERO -->
-        <section class="fp-slide" data-index="0">
-          <div class="fp-slide-inner hero-content">
-            <p class="hero-subtitle">Blessing Project</p>
-            <h1 class="hero-title">당신의 청춘을<br /><span>증명</span>합니다.</h1>
-            <div class="hero-logo-container">
-              <img src="images/logo-no-line.png" class="hero-logo base-logo" alt="Blessing Project" />
-              <div class="hero-logo-overlay" id="logoOverlay">
-                <img src="images/logo-accent-line.png" class="hero-logo overlaid-logo" alt="" />
-              </div>
-            </div>
-            <div class="hero-divider"></div>
-            <p class="hero-desc">크리에이터 그룹 블레싱 프로젝트<br />지금 이 순간을 기록합니다.</p>
+    <!-- HERO: 로고 → 가로지르는 선 → 로고 사라짐 → 헤드라인 + 슬라이드 -->
+    <section class="hero" id="top">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><img src="images/brand/star-blue.png" alt="" />CREATOR GROUP<span class="eyebrow__rule"></span>BLESSING PROJECT</p>
+          <h1>당신의 청춘을<br /><em>증명</em>합니다.</h1>
+          <p class="hero__lead">크리에이터 그룹 블레싱 프로젝트는 과장된 연출 대신, 있는 그대로의 지금을 기록합니다.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#filming">작업 보기</a>
+            <a class="btn btn--secondary" href="#contact">함께 만들기</a>
           </div>
-        </section>
-
-        <!-- Slide 1: 촬영 -->
-        <section class="fp-slide" data-index="1">
-          <div class="fp-slide-inner fp-portfolio-slide">
-            <h3 class="category-title">촬영 <span class="category-subtitle">Filming</span></h3>
-            <div class="fp-scroll-area">
-              <div id="render-filming"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Slide 2: 수상이력 -->
-        <section class="fp-slide" data-index="2">
-          <div class="fp-slide-inner fp-portfolio-slide">
-            <h3 class="category-title">수상이력 <span class="category-subtitle">Awards</span></h3>
-            <div class="fp-scroll-area">
-              <div id="render-awards"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Slide 3: Photo -->
-        <section class="fp-slide" data-index="3">
-          <div class="fp-slide-inner fp-portfolio-slide">
-            <h3 class="category-title">Photo <span class="category-subtitle">사진</span></h3>
-            <div class="fp-scroll-area">
-              <div id="render-photo"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Slide 4: Original IP -->
-        <section class="fp-slide" data-index="4">
-          <div class="fp-slide-inner fp-portfolio-slide">
-            <h3 class="category-title">Original IP</h3>
-            <div class="fp-scroll-area">
-              <div id="render-original-ip"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Slide 5: VTuber -->
-        <section class="fp-slide" data-index="5">
-          <div class="fp-slide-inner fp-portfolio-slide">
-            <h3 class="category-title">VTuber <span class="category-subtitle">Virtual Creator</span></h3>
-            <div class="fp-scroll-area">
-              <div id="render-vtuber"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Slide 6: About + CTA + Footer -->
-        <section class="fp-slide" data-index="6">
-          <div class="fp-slide-inner fp-last-slide">
-
-            <div class="about-section-inner">
-              <div class="about-inner-grid">
-                <div class="about-left-col">
-                  <h2>청춘이란,<br /><em>나를 증명하는</em><br />과정입니다.</h2>
-                  <p class="about-quote-inline">"지금, 이 사람은 무엇을 증명하고 있는가."</p>
-                </div>
-                <div class="about-right-col">
-                  <p>아직 무엇이 될지 확신하지 못했고, 선택과 망설임 사이를 오가며 자신을 설명하려 애쓰는 시간. 우리는 그 시간을 청춘이라고 부릅니다.</p>
-                  <p>블레싱 프로젝트는 청춘을 시기나 나이로 규정하지 않습니다. 지금도 증명 중이라는 '상태' 그 자체가 중요하다고 생각합니다.</p>
-                  <p>우리는 과장된 연출로 사실을 왜곡하기보다, 있는 그대로의 지금을 담는 데 최선을 다합니다.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="cta-section-inner">
-              <p>Get in touch</p>
-              <h2>함께 증명하고 싶은<br />이야기가 있으신가요</h2>
-              <a href="contact.html" class="cta-btn">Contact Us</a>
-            </div>
-
-            <footer class="footer-inner">
-              <div class="footer-logo">BLESSING PROJECT</div>
-              <div class="footer-divider"></div>
-              <div class="footer-info">
-                <div class="info-item"><span>상호명:</span> 블레싱 프로젝트</div>
-                <div class="info-item"><span>대표:</span> 주 영</div>
-                <div class="info-item"><span>사업자번호:</span> 416-19-96076</div>
-                <div class="info-item"><span>이메일:</span> <a href="mailto:of.blessingproject@gmail.com">of.blessingproject@gmail.com</a></div>
-              </div>
-              <div class="footer-copyright">&copy; <span id="year"></span> Blessing Project. All rights reserved.</div>
-            </footer>
-
-          </div>
-        </section>
-
+        </div>
+        <div class="hero__slides">
+          <img src="images/hero/slide-1.jpg" alt="촬영 현장 1" />
+          <img src="images/hero/slide-2.jpg" alt="촬영 현장 2" loading="lazy" />
+          <img src="images/hero/slide-3.jpg" alt="촬영 현장 3" loading="lazy" />
+          <img src="images/hero/slide-4.jpg" alt="촬영 현장 4" loading="lazy" />
+          <img src="images/hero/slide-5.jpg" alt="촬영 현장 5" loading="lazy" />
+          <img src="images/hero/slide-6.jpg" alt="촬영 현장 6" loading="lazy" />
+          <img src="images/hero/slide-7.jpg" alt="촬영 현장 7" loading="lazy" />
+        </div>
       </div>
+      <div class="hero__stage" aria-hidden="true">
+        <div class="hero__logo-wrap">
+          <div class="hero__logo">
+            <img src="images/brand/logo-no-line.png" alt="" />
+            <img class="hero__accent" src="images/brand/logo-accent-line.png" alt="" />
+          </div>
+        </div>
+        <img class="hero__line" src="images/brand/line-blue.png" alt="" />
+      </div>
+    </section>
 
-      <!-- Tab bar -->
-      <nav class="fp-tabbar" id="fp-tabbar">
-        <button class="fp-tab active" data-index="0">Main</button>
-        <button class="fp-tab" data-index="1">촬영</button>
-        <button class="fp-tab" data-index="2">수상이력</button>
-        <button class="fp-tab" data-index="3">Photo</button>
-        <button class="fp-tab" data-index="4">Original IP</button>
-        <button class="fp-tab" data-index="5">VTuber</button>
-        <button class="fp-tab" data-index="6">About</button>
-        <div class="fp-tab-indicator" id="fp-tab-indicator"></div>
-      </nav>
+    <!-- 01 FILMING -->
+    <section class="section section--gray" id="filming">
+      <div class="container">
+        <p class="eyebrow"><img src="images/brand/star-blue.png" alt="" /><b>01</b><span class="eyebrow__rule"></span>FILMING</p>
+        <div class="section-title"><h2>Filming</h2><span>촬영</span></div>
+        <div id="render-filming"></div>
+      </div>
+    </section>
 
-      <!-- Navigation arrows -->
-      <button class="fp-arrow fp-arrow-left" id="fp-prev" aria-label="이전">
-        <i class="ph ph-caret-left"></i>
-      </button>
-      <button class="fp-arrow fp-arrow-right" id="fp-next" aria-label="다음">
-        <i class="ph ph-caret-right"></i>
-      </button>
-    </div>
+    <!-- 02 ORIGINAL IP -->
+    <section class="section" id="ip">
+      <div class="container">
+        <p class="eyebrow"><img src="images/brand/star-blue.png" alt="" /><b>02</b><span class="eyebrow__rule"></span>ORIGINAL IP</p>
+        <div class="section-title"><h2>Original IP</h2><span>자체 채널</span></div>
+        <div class="channel-grid" id="render-original-ip"></div>
+      </div>
+    </section>
+
+    <!-- 03 PHOTO -->
+    <section class="section section--gray" id="photo">
+      <div class="container">
+        <p class="eyebrow"><b>03</b><span class="eyebrow__rule"></span>PHOTO</p>
+        <div class="section-head">
+          <div class="section-title"><h2>Photo</h2><span>사진</span></div>
+          <div class="photo-links">
+            <a href="https://www.instagram.com/j0o.young/" target="_blank" rel="noopener">@j0o.young ↗</a>
+            <a href="https://www.instagram.com/conger.roll/" target="_blank" rel="noopener">@conger.roll ↗</a>
+          </div>
+        </div>
+        <div class="photo-grid" id="render-photo"></div>
+      </div>
+    </section>
+
+    <!-- 04 VTUBER + AWARDS -->
+    <section class="section" id="vtuber">
+      <div class="container">
+        <p class="eyebrow"><b>04</b><span class="eyebrow__rule"></span>VTUBER · AWARDS</p>
+        <div class="split">
+          <div>
+            <h2>VTuber</h2>
+            <div id="render-vtuber"></div>
+          </div>
+          <div id="awards">
+            <h2>Awards</h2>
+            <ul class="awards" id="render-awards"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 ABOUT -->
+    <section class="section section--gray section--lg" id="about">
+      <div class="container">
+        <p class="eyebrow"><b>05</b><span class="eyebrow__rule"></span>ABOUT</p>
+        <div class="about">
+          <h2>청춘이란,<br />나를 <span class="accent">증명</span>하는<br />과정입니다.</h2>
+          <div class="about__body">
+            <div class="about__text">
+              <p>아직 무엇이 될지 확신하지 못했고, 선택과 망설임 사이를 오가며 자신을 설명하려 애쓰는 시간. 우리는 그 시간을 청춘이라고 부릅니다.</p>
+              <p>블레싱 프로젝트는 청춘을 시기나 나이로 규정하지 않습니다. 지금도 증명 중이라는 '상태' 그 자체가 중요하다고 생각합니다.</p>
+              <p>우리는 과장된 연출로 사실을 왜곡하기보다, 있는 그대로의 지금을 담는 데 최선을 다합니다.</p>
+            </div>
+            <p class="vertical" style="height: 340px">지금, 이 사람은<br />무엇을 증명하고 있는가</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <p class="eyebrow"><img src="images/brand/star-white.png" alt="" />GET IN TOUCH</p>
+        <h2><em>함께</em> 증명하고 싶은 이야기</h2>
+        <p>협업 및 제작 문의는 언제든 환영합니다.</p>
+        <a class="btn btn--light" href="mailto:of.blessingproject@gmail.com">of.blessingproject@gmail.com</a>
+      </div>
+    </section>
 
   </main>
 
-  <script src="scripts/main.js?v=7"></script>
-  <script src="data/portfolioData.js?v=20261130"></script>
-  <script src="scripts/portfolio.js?v=20261130"></script>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <img src="images/brand/logo-white.png" alt="Blessing project" width="95" height="44" />
+      <div>상호명 블레싱 프로젝트 · 대표 주영 · 사업자번호 416-19-96076<br />&copy; <span id="year"></span> Blessing Project. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="scripts/main.js?v=20261207"></script>
+  <script src="data/portfolioData.js?v=20261207"></script>
+  <script src="scripts/portfolio.js?v=20261207"></script>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script>
     if (window.netlifyIdentity) {
       window.netlifyIdentity.on('init', user => {
@@ -190,6 +172,5 @@
       });
     }
   </script>
-
 </body>
 </html>
