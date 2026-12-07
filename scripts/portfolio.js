@@ -1,337 +1,141 @@
-document.addEventListener('DOMContentLoaded', async () => {
-    try {
-        let data = typeof portfolioData !== 'undefined' ? portfolioData : {};
-        
-        // Decap CMS sometimes bundles the JSON with the top-level collection name depending on config.
-        // We defined name: "portfolio" in config, which results in the JSON object being directly the fields, 
-        // OR wrapped in {"portfolio": {...}}. We will check both.
-        if (data.portfolio) {
-            data = data.portfolio;
-        }
+/*
+ * 홈페이지 콘텐츠 렌더링 — 내용은 data/portfolioData.js 에서 읽는다.
+ * 영상 추가: portfolioData.js 의 해당 목록에 { "title": "...", "youtube_id": "..." } 를 넣고,
+ * index.html 맨 아래 스크립트 주소의 ?v= 숫자를 바꾸면 바로 반영된다.
+ */
+(function () {
+  const data = (typeof portfolioData !== 'undefined' && portfolioData) || {};
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PLAY = '<svg class="video__play" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="#FFFFFF"/></svg>';
 
-        // 1. 데이터 분류하기
-        let triangleMain = [];
-        let originalIpOther = [];
-        if (data.original_ip) {
-            data.original_ip.forEach(series => {
-                if (series.series_title.includes('트라이앵글')) {
-                    triangleMain = series.items || [];
-                } else {
-                    originalIpOther.push(series);
-                }
-            });
-        }
+  // 영상 카드: 썸네일만 먼저, 클릭하면 그 자리에서 재생
+  function videoCard(item, no) {
+    const id = esc(item.youtube_id);
+    return `
+      <div class="video">
+        <button class="video__thumb" type="button" data-yt="${id}" aria-label="${esc(item.title)} 재생">
+          <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" />
+          ${no ? `<span class="video__no">${esc(no)}</span>` : ''}
+          ${PLAY}
+        </button>
+        <span class="video__title">${esc(item.title)}</span>
+      </div>`;
+  }
 
-        let triangleShorts = [];
-        let shortFilmOther = [];
-        if (data.short_film) {
-            data.short_film.forEach(item => {
-                if (item.title.includes('트라이앵글')) {
-                    triangleShorts.push(item);
-                } else {
-                    shortFilmOther.push(item);
-                }
-            });
-        }
+  // ── 01 Filming
+  function renderFilming() {
+    const box = document.getElementById('render-filming');
+    if (!box) return;
+    const triangle = (data.original_ip || []).find((s) => (s.series_title || '').includes('트라이앵글'));
+    const shorts = (data.short_film || []).filter((v) => (v.title || '').includes('트라이앵글'));
+    const otherShorts = (data.short_film || []).filter((v) => !(v.title || '').includes('트라이앵글'));
+    const extra = Array.isArray(data.filming_series) ? data.filming_series : [];
 
-        // Render Original IP
-        const ipContainer = document.getElementById('render-original-ip');
-        if (ipContainer) {
-            ipContainer.innerHTML = '';
-            let html = '<div class="profile-card-grid">';
-            originalIpOther.forEach((series, index) => {
-                html += `<div style="height: 100%;">`;
-                
-                let imgSrc = series.profile_image ? series.profile_image : '';
-                let imgHtml = imgSrc 
-                    ? `<img src="${imgSrc}" style="width: 100%; height: 100%; object-fit: cover;">`
-                    : `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;"><i class="ph ph-image" style="font-size: 2.5rem; color: #ccc;"></i><span style="font-size:0.8rem; color:#aaa; margin-top:0.5rem; text-align:center;">프로필 사진<br>영역</span></div>`;
+    // 큰 묶음: 3개 이상 / 작은 묶음: 2개 이하 (한 줄에 나란히)
+    const groups = [];
+    if (shorts.length) groups.push({ title: '트라이앵글 단편', meta: `외전 ${shorts.length}편`, items: shorts.slice().reverse() });
+    extra.filter((s) => s.placement !== 'after_other').forEach((s) => groups.push({ title: s.series_title, meta: '', items: (s.items || []).slice().reverse() }));
+    if (otherShorts.length) groups.push({ title: '단편 영화 · MV', meta: '', items: otherShorts });
+    extra.filter((s) => s.placement === 'after_other').forEach((s) => groups.push({ title: s.series_title, meta: '', items: (s.items || []).slice().reverse() }));
 
-                let desc = series.description ? series.description : '이곳에 간단한 설명이 들어갑니다.';
-
-                html += `
-                <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; background: #ffffff; padding: 2.5rem 1.5rem; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.03); height: 100%;">
-                    <div style="width: 140px; height: 140px; border-radius: 50%; background: #f8f8f8; flex-shrink: 0; overflow: hidden; border: none; margin: 0 auto;">
-                        ${imgHtml}
-                    </div>
-                    <div style="display: flex; flex-direction: column; flex: 1; width: 100%;">
-                        <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--text-primary);">${series.series_title}</h4>
-                        <p style="font-size: 1rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem; white-space: pre-wrap;">${desc}</p>
-                `;
-
-                if (series.channel_link) {
-                    html += `
-                        <div style="margin-top: auto;">
-                            <a href="${series.channel_link}" target="_blank" class="vtuber-card" style="display: inline-block; font-size: 1.05rem; padding: 0.8rem 1.5rem; margin: 0;">
-                                <i class="ph ph-youtube-logo" style="color: #ff0000; font-size: 1.3rem; vertical-align: middle;"></i> 유튜브 채널 방문하기
-                            </a>
-                        </div>`;
-                }
-
-                html += `
-                    </div>
-                </div>`;
-
-                if (series.items && series.items.length > 0) {
-                    html += `<div class="video-grid" style="width: 100%; margin-top: 1.5rem;">`;
-                    series.items.forEach(item => {
-                        html += `
-                        <div class="video-item">
-                            <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/${item.youtube_id}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-                            <h4>${item.title}</h4>
-                        </div>`;
-                    });
-                    html += `</div>`;
-                }
-                
-                html += `</div>`;
-            });
-            html += `</div>`;
-            ipContainer.innerHTML = html;
-        }
-
-        // Render Filming (촬영)
-        const filmingContainer = document.getElementById('render-filming');
-        if (filmingContainer) {
-            filmingContainer.innerHTML = '';
-            let html = '';
-            
-            // 트라이앵글 섹션 타이틀
-            if (triangleMain.length > 0 || triangleShorts.length > 0) {
-                html += `<h4 class="ip-series-title" style="margin-top: 0;">웹드라마 '트라이앵글'</h4>`;
-            }
-            
-            // 본편
-            if (triangleMain.length > 0) {
-                html += `<h5 style="margin-bottom: 1rem; font-size: 1.15rem; color: var(--text-secondary);">[ 본편 ]</h5>`;
-                html += `<div class="video-grid">`;
-                triangleMain.forEach(item => {
-                    html += `
-                    <div class="video-item">
-                        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/${item.youtube_id}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-                        <h4>${item.title}</h4>
-                    </div>`;
-                });
-                html += `</div>`;
-            }
-
-            // 단편
-            if (triangleShorts.length > 0) {
-                html += `<h5 style="margin-top: 3rem; margin-bottom: 1rem; font-size: 1.15rem; color: var(--text-secondary);">[ 단편 ]</h5>`;
-                html += `<div class="video-grid">`;
-                triangleShorts.forEach(item => {
-                    html += `
-                    <div class="video-item">
-                        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/${item.youtube_id}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-                        <h4>${item.title}</h4>
-                    </div>`;
-                });
-                html += `</div>`;
-            }
-
-            // 추가 시리즈 (data.filming_series)
-            const filmingSeries = Array.isArray(data.filming_series) ? data.filming_series : [];
-            const renderFilmingSeries = (series) => {
-                if (!series.items || series.items.length === 0) return '';
-                let s = `<h4 class="ip-series-title" style="margin-top: 4rem;">${series.series_title}</h4>`;
-                s += `<div class="video-grid">`;
-                series.items.forEach(item => {
-                    s += `
-                    <div class="video-item">
-                        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/${item.youtube_id}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-                        <h4>${item.title}</h4>
-                    </div>`;
-                });
-                s += `</div>`;
-                return s;
-            };
-            filmingSeries.filter(s => s.placement !== 'after_other').forEach(s => { html += renderFilmingSeries(s); });
-
-            // 남은 독립 단편들 출력
-            if (shortFilmOther.length > 0) {
-                html += `<h4 class="ip-series-title" style="margin-top: 4rem;">기타 단편 영화 및 MV</h4>`;
-                html += `<div class="video-grid">`;
-                shortFilmOther.forEach(item => {
-                    html += `
-                    <div class="video-item">
-                        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/${item.youtube_id}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-                        <h4>${item.title}</h4>
-                    </div>`;
-                });
-                html += `</div>`;
-            }
-
-            // '기타' 아래에 붙는 시리즈
-            filmingSeries.filter(s => s.placement === 'after_other').forEach(s => { html += renderFilmingSeries(s); });
-
-            filmingContainer.innerHTML = html;
-        }
-
-        // Render Awards
-        const awardsContainer = document.getElementById('render-awards');
-        if (awardsContainer && data.awards) {
-            awardsContainer.innerHTML = '';
-            if (data.awards.length > 0) {
-                let html = `<div class="scroll-gallery" style="gap: 1.5rem;">`;
-                data.awards.forEach(item => {
-                    html += `
-                    <div style="background: var(--surface-light); padding: 2rem; border-radius: 12px; height: 100%; display: flex; flex-direction: column; justify-content: center; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
-                        <span class="award-year" style="display:block; color: var(--accent-color); font-weight: 700; font-size: 1.2rem; margin-bottom: 0.8rem;">${item.year}</span>
-                        <span style="font-size: 1.1rem; line-height: 1.5;">${item.title}</span>
-                    </div>`;
-                });
-                html += `</div>`;
-                awardsContainer.innerHTML = html;
-            } else {
-                awardsContainer.innerHTML = `<p class="empty-state">업데이트 예정입니다.</p>`;
-            }
-        }
-
-        // Render Photo (formerly Snap)
-        const photoContainer = document.getElementById('render-photo');
-        if (photoContainer && (data.snap || data.sizzle)) {
-            photoContainer.innerHTML = '';
-            
-            let html = '';
-
-            // 1. Instagram Profile Links (Moved to TOP)
-            html += `
-            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin-bottom: 3.5rem;">
-                <a href="https://www.instagram.com/j0o.young/" target="_blank" class="insta-profile-card">
-                    <div class="insta-gradient-ring">
-                        <div class="insta-inner-circle">
-                            <i class="ph ph-instagram-logo"></i>
-                        </div>
-                    </div>
-                    <div style="flex: 1;">
-                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; color: var(--text-primary);">@j0o.young</h4>
-                        <p style="margin: 0; font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.2rem;">Instagram 방문하기</p>
-                    </div>
-                    <i class="ph ph-arrow-right insta-arrow"></i>
-                </a>
-
-                <a href="https://www.instagram.com/conger.roll/" target="_blank" class="insta-profile-card">
-                    <div class="insta-gradient-ring">
-                        <div class="insta-inner-circle">
-                            <i class="ph ph-instagram-logo"></i>
-                        </div>
-                    </div>
-                    <div style="flex: 1;">
-                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; color: var(--text-primary);">@conger.roll</h4>
-                        <p style="margin: 0; font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.2rem;">Instagram 방문하기</p>
-                    </div>
-                    <i class="ph ph-arrow-right insta-arrow"></i>
-                </a>
-            </div>
-            `;
-
-            // 2. Sizzle Section
-            html += `<h4 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center; color: var(--text-primary);">Sizzle</h4>`;
-            
-            if (data.sizzle && data.sizzle.length > 0) {
-                html += `<div class="profile-card-grid" style="margin-bottom: 4rem;">`; 
-                data.sizzle.forEach(item => {
-                    let imgSrc = item.image;
-                    
-                    let imageElement = imgSrc 
-                        ? `<img src="${imgSrc}" alt="${item.title}" style="width: 100%; height: auto; display: block; object-fit: cover;">`
-                        : `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 250px; color: #aaa;"><i class="ph ph-image" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i><span>씨즐 사진</span></div>`;
-
-                    html += `
-                    <div class="video-item" style="background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column; align-self: start;">
-                        <div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #f8f8f8;">
-                            ${imageElement}
-                        </div>
-                    </div>`;
-                });
-                html += `</div>`;
-            } else {
-                html += `<div style="text-align: center; padding: 3rem; background: #f9f9f9; border-radius: 12px; margin-bottom: 4rem; border: 1px dashed #ccc;">
-                    <p style="color: var(--text-secondary); margin: 0;">Sizzle 사진이 업데이트 될 예정입니다.</p>
-                </div>`;
-            }
-
-            // 3. Snap Section
-            html += `<h4 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center; color: var(--text-primary);">Snap</h4>`;
-            
-            if (data.snap && data.snap.length > 0) {
-                html += `<div class="scroll-gallery" style="align-items: stretch; margin-bottom: 2rem;">`; 
-                data.snap.forEach(item => {
-                    let imgSrc = item.image;
-                    
-                    let imageElement = imgSrc 
-                        ? `<img src="${imgSrc}" alt="${item.title}" style="width: 100%; height: auto; display: block; object-fit: cover;">`
-                        : `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 250px; color: #aaa;"><i class="ph ph-image" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i><span>스냅 사진</span></div>`;
-
-                    html += `
-                    <div class="video-item" style="background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column; align-self: start;">
-                        <div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #f8f8f8;">
-                            ${imageElement}
-                        </div>
-                    </div>`;
-                });
-                html += `</div>`;
-            } else {
-                html += `<div style="text-align: center; padding: 3rem; background: #f9f9f9; border-radius: 12px; margin-bottom: 2rem; border: 1px dashed #ccc;">
-                    <p style="color: var(--text-secondary); margin: 0;">Snap 사진이 업데이트 될 예정입니다.</p>
-                </div>`;
-            }
-            
-            photoContainer.innerHTML = html;
-        }
-
-        // Render VTuber
-        const vtuberContainer = document.getElementById('render-vtuber');
-        if (vtuberContainer && data.vtuber) {
-            vtuberContainer.innerHTML = '';
-            if (data.vtuber.length > 0) {
-                let html = '<div class="profile-card-grid">';
-                data.vtuber.forEach((item, index) => {
-                    html += `<div style="height: 100%;">`;
-                    
-                    let imgSrc = item.profile_image ? item.profile_image : '';
-                    let imgHtml = imgSrc 
-                        ? `<img src="${imgSrc}" style="width: 100%; height: 100%; object-fit: cover;">`
-                        : `<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;"><i class="ph ph-image" style="font-size: 2.5rem; color: #ccc;"></i><span style="font-size:0.8rem; color:#aaa; margin-top:0.5rem; text-align:center;">프로필 사진<br>영역</span></div>`;
-
-                    let desc = item.description ? item.description : '이곳에 간단한 설명이 들어갑니다.';
-                    let iconClass = item.icon || "ph-monitor-play";
-
-                    html += `
-                    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; background: #ffffff; padding: 2.5rem 1.5rem; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.03); height: 100%;">
-                        <div style="width: 140px; height: 140px; border-radius: 50%; background: #f8f8f8; flex-shrink: 0; overflow: hidden; border: none; margin: 0 auto;">
-                            ${imgHtml}
-                        </div>
-                        <div style="display: flex; flex-direction: column; flex: 1; width: 100%;">
-                            <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--text-primary);">${item.name}</h4>
-                            <p style="font-size: 1rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem; white-space: pre-wrap;">${desc}</p>
-                    `;
-
-                    if (item.link) {
-                        html += `
-                        <div style="margin-top: auto;">
-                            <a href="${item.link}" target="_blank" class="vtuber-card" style="display: inline-block; font-size: 1.05rem; padding: 0.8rem 1.5rem; margin: 0;">
-                                <i class="ph ${iconClass}" style="color: var(--accent-color); font-size: 1.3rem; vertical-align: middle;"></i> 방송국 방문하기
-                            </a>
-                        </div>`;
-                    }
-
-                    html += `
-                        </div>
-                    </div>`;
-                    
-                    html += `</div>`; // Close height 100 wrapper
-                });
-                html += `</div>`;
-                vtuberContainer.innerHTML = html;
-            } else {
-                vtuberContainer.innerHTML = `<p class="empty-state">업데이트 예정입니다.</p>`;
-            }
-        }
-
-        // Slider setup is now handled by main.js fullpage carousel
-
-    } catch (e) {
-        console.error("Failed to load or parse portfolio data", e);
+    let html = '';
+    if (triangle && triangle.items && triangle.items.length) {
+      const eps = triangle.items.map((v, i) => ({ ...v, no: 'EP.' + String(i + 1).padStart(2, '0') })).reverse();
+      const shown = 6;
+      html += `
+        <div class="film-group">
+          <div class="film-group__head">
+            <h3>웹드라마 「트라이앵글」</h3>
+            ${eps.length > shown ? `<button class="film-group__more" type="button" data-more>전체 ${eps.length}화 보기 →</button>` : ''}
+          </div>
+          <div class="video-grid">
+            ${eps.map((v, i) => `<div ${i >= shown ? 'hidden data-extra' : ''}>${videoCard(v, v.no)}</div>`).join('')}
+          </div>
+        </div>`;
     }
-});
+
+    const big = groups.filter((g) => g.items.length >= 3);
+    const small = groups.filter((g) => g.items.length > 0 && g.items.length < 3);
+    big.forEach((g) => {
+      html += `
+        <div class="film-group">
+          <div class="film-group__head"><h3>${esc(g.title)}</h3>${g.meta ? `<span style="color:var(--ink-subtle);font-size:15px">${esc(g.meta)}</span>` : ''}</div>
+          <div class="video-grid">${g.items.map((v) => videoCard(v)).join('')}</div>
+        </div>`;
+    });
+    if (small.length) {
+      html += `<div class="film-compact">${small.map((g) => `
+        <div class="film-compact__col">
+          <div class="film-compact__head"><h3>${esc(g.title)}</h3>${g.meta ? `<span>${esc(g.meta)}</span>` : ''}</div>
+          ${g.items.map((v) => videoCard(v)).join('')}
+        </div>`).join('')}</div>`;
+    }
+    box.innerHTML = html;
+
+    const more = box.querySelector('[data-more]');
+    if (more) more.addEventListener('click', () => {
+      box.querySelectorAll('[data-extra]').forEach((el) => { el.hidden = false; });
+      more.remove();
+    });
+  }
+
+  // ── 02 Original IP
+  function renderOriginalIP() {
+    const box = document.getElementById('render-original-ip');
+    if (!box) return;
+    const channels = (data.original_ip || []).filter((s) => !(s.series_title || '').includes('트라이앵글'));
+    box.innerHTML = channels.map((c) => `
+      <a class="channel" href="${esc(c.channel_link || '#')}" target="_blank" rel="noopener">
+        ${c.profile_image ? `<img src="${esc(c.profile_image)}" alt="" loading="lazy" />` : '<span class="channel__img" aria-hidden="true"></span>'}
+        <h3>${esc(c.series_title)}</h3>
+        <p>${esc(c.description || '')}</p>
+        <span class="channel__link">유튜브 채널 →</span>
+      </a>`).join('');
+  }
+
+  // ── 03 Photo
+  function renderPhoto() {
+    const box = document.getElementById('render-photo');
+    if (!box) return;
+    const photos = (data.sizzle || []).filter((p) => p.image);
+    box.innerHTML = photos.map((p, i) => `<img src="${esc(p.image)}" alt="${esc(p.title || '사진 작업 ' + (i + 1))}" loading="lazy" />`).join('');
+  }
+
+  // ── 04 VTuber + Awards
+  function renderVtuber() {
+    const box = document.getElementById('render-vtuber');
+    if (!box) return;
+    box.innerHTML = (data.vtuber || []).map((v) => {
+      const m = /^(.*?)\s*\((.*)\)\s*$/.exec(v.name || '');
+      const ko = m ? m[1] : v.name, en = m ? m[2] : '';
+      return `
+        <a class="vtuber" href="${esc(v.link || '#')}" target="_blank" rel="noopener">
+          ${v.profile_image ? `<img src="${esc(v.profile_image)}" alt="" loading="lazy" />` : ''}
+          <div>
+            <h3><img src="images/brand/star-blue.png" alt="" />${esc(ko)} ${en ? `<span>${esc(en)}</span>` : ''}</h3>
+            <p>${esc(v.description || '')}</p>
+            <span class="vtuber__link">치지직 방송국 →</span>
+          </div>
+        </a>`;
+    }).join('');
+  }
+  function renderAwards() {
+    const box = document.getElementById('render-awards');
+    if (!box) return;
+    box.innerHTML = (data.awards || []).map((a) => `<li><b>${esc(a.year)}</b><span>${esc(a.title)}</span></li>`).join('');
+  }
+
+  // 썸네일 클릭 → 그 자리에서 유튜브 재생
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.video__thumb[data-yt]');
+    if (!btn || btn.querySelector('iframe')) return;
+    const id = btn.getAttribute('data-yt');
+    const player = document.createElement('div');
+    player.className = 'video__thumb';
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="YouTube 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    btn.replaceWith(player);
+  });
+
+  const run = () => { renderFilming(); renderOriginalIP(); renderPhoto(); renderVtuber(); renderAwards(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
