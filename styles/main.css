@@ -221,7 +221,9 @@ h1, h2, h3, p { margin: 0; }
   .channel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .video-grid, .film-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .video-grid--small { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .vision { grid-template-columns: 1fr; }
+  .vision { gap: 16px; }
+  .vision__item { padding: 28px 20px 22px; }
+  .vision__item h3 { font-size: 22px; }
 }
 @media (max-width: 768px) {
   :root { --space-section: 80px; --space-section-lg: 104px; }
