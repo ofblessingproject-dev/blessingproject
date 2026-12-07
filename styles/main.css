@@ -125,6 +125,7 @@ h1, h2, h3, p { margin: 0; }
 .film-group__meta { color: var(--ink-subtle); font-size: 15px; }
 .video-grid--small { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .video-grid--small .video__title { font-size: 14px; }
+.video-grid--small .video__no { font-size: 20px; left: 12px; bottom: 10px; }
 .video-grid--small .video__play { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
 .film-compact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 88px; }
 .film-compact__col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
