@@ -82,9 +82,8 @@ h1, h2, h3, p { margin: 0; }
 .hero__logo-wrap { position: absolute; left: 50%; top: 50%; width: min(560px, 80%); transform: translate(-50%, -62%); }
 .hero__logo { position: relative; }
 .hero__logo img { width: 100%; height: auto; }
-.hero__logo .hero__star { position: absolute; inset: 0; }
-/* one line only: runs edge to edge through the logo, where its own brush line sits */
-.hero__logo .hero__line { position: absolute; top: 59.5%; height: 14%; left: calc(50% - 50vw); width: 100vw; max-width: none; }
+/* the logo's own brush line (and star) draws in over the logo */
+.hero__logo .hero__accent { position: absolute; inset: 0; }
 
 @keyframes bpLogoLife { 0% { opacity: 0; transform: translateY(16px); } 14% { opacity: 1; transform: none; } 78% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes bpWipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -94,10 +93,10 @@ h1, h2, h3, p { margin: 0; }
 @keyframes bpSlide { 0% { opacity: 0; } 2.3% { opacity: 1; } 14.3% { opacity: 1; } 16.6% { opacity: 0; } 100% { opacity: 0; } }
 
 /* intro layers are hidden unless the intro is playing */
-.hero__logo, .hero__line { opacity: 0; }
+.hero__logo { opacity: 0; }
 .intro .hero__stage { animation: bpHide 4s linear both; }
 .intro .hero__logo { animation: bpLogoLife 3.6s ease both .3s; }
-.intro .hero__line { animation: bpLineLife 2.9s cubic-bezier(.33, 1, .68, 1) both 1s; }
+.intro .hero__accent { animation: bpWipe .9s cubic-bezier(.33, 1, .68, 1) both 1s; }
 .intro .hero__copy { animation: bpIn .8s var(--ease-out) both 3.9s; }
 .intro .hero__slides { animation: bpIn .9s var(--ease-out) both 4.1s; }
 .no-intro .hero__stage { display: none; }
