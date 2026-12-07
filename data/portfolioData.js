@@ -82,6 +82,10 @@ const portfolioData = {
         {
           "title": "1화 - 세 줄",
           "youtube_id": "pV-u1XlB0RU"
+        },
+        {
+          "title": "2화 - 빈자리",
+          "youtube_id": "2rlC3BRve-s"
         }
       ]
     },
@@ -92,6 +96,10 @@ const portfolioData = {
         {
           "title": "여자친구랑 쇼핑하면 생기는 일",
           "youtube_id": "KSpBmv6uITY"
+        },
+        {
+          "title": "이거 진짜예요? 진상 백과사전 EP.1 - 늘 먹던 걸로",
+          "youtube_id": "Q3XPjH6qmeQ"
         }
       ]
     }
